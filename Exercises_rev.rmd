@@ -1,0 +1,110 @@
+---
+title: "Assignment"
+author: "Mashami Pacifique"
+date: "2026-01-11"
+output: html_document
+---
+Assignment:
+3.If Z ∼N(0,1)and V ∼χ 2 (n )areindependent, then T =Z/ √V/n Student t distribution with n degrees of freedom.
+
+```{r}
+
+# T(n) = Z / sqrt(V / n)
+# where Z ~ N(0,1) and V ~ Chi-square(n)
+
+# sample size
+Ns <- 10^3
+
+# degrees of freedom
+n <- 10
+
+# generate Z ~ N(0,1)
+z <- rnorm(Ns, mean = 0, sd = 1)
+
+# generate V ~ Chi-square(n)
+v <- rchisq(Ns, df = n)
+
+# generate T statistic
+t <- z / sqrt(v / n)
+
+# verify whether T follows Student t distribution with n df
+hist(t, probability = TRUE, breaks = 30,
+     main = "Student t Distribution Simulation",
+     xlab = "t values")
+
+x <- seq(-5, 5, 0.01)
+lines(x, dt(x, df = n), col = "red", lwd = 2)
+
+```
+
+Question2:
+2.If U ∼χ 2 (m )and V ∼χ 2 (n ) are independent,then F =V/n/U/m distribution with (m,n ) degrees of freedom.
+
+```{r}
+# F(m,m)= (x^2(m)/m)/(x^2(n)/n), let v =x^2(m) and u=x^2(n) be the independent chi-square distributions. 
+# the size Ns. 
+Ns =10^3
+# V ==(x^2(m/m)), m =10.
+m <-10
+v <-rchisq(Ns, 10)
+# u =(x^2(n)/n) , n =14
+n<-14
+u <- rchisq(Ns, 14)
+
+# transfom V and u to generate x(m=10, n=14)
+y <- (v/m)/(u/n)
+# verify wether x in Fisher on 10 and 14 degrees
+hist(y, probability = TRUE, breaks=30)
+x <-seq(0,10,0.01)
+lines(x, df(x,10,14),col="red")
+
+```
+
+
+
+
+```{r}
+  # mean and covariance parameters
+    mu <- c(0, 0)
+    Sigma <- matrix(c(1, .9, .9, 1), nrow = 2, ncol = 2)
+    Sigma
+  
+```
+
+
+
+
+```{r}
+ rmvn.eigen <-
+    function(n, mu, Sigma) {
+        # generate n random vectors from MVN(mu, Sigma)
+        # dimension is inferred from mu and Sigma
+        d <- length(mu)
+        ev <- eigen(Sigma, symmetric = TRUE)
+        lambda <- ev$values
+        V <- ev$vectors
+        R <- V %*% diag(sqrt(lambda)) %*% t(V)
+        Z <- matrix(rnorm(n*d), nrow = n, ncol = d)
+        X <- Z %*% R + matrix(mu, n, d, byrow = TRUE)
+        X
+}
+
+# generate the sample
+  X <- rmvn.eigen(1000, mu, Sigma)
+    
+plot(X, xlab = "x", ylab = "y", pch = 20)
+     
+colMeans(X)
+cov(X)
+```
+```{r}
+# The mean of the 2-dimensional multivariate normal distribution
+print(colMeans(X))
+
+
+print(cor(X))
+
+hist(X[,2])
+```
+
+

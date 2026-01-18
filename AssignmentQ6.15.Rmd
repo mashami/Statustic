@@ -1,0 +1,139 @@
+---
+title: "Assignment Exercise Q6.15"
+author: "Group 5"
+date: "2026-01-16"
+output: html_document
+---
+
+
+ STRATIFIED vs REGULAR IMPORTANCE SAMPLING COMPARISON
+ Example 6.14 vs Example 6.11
+ ============================================================
+ 
+ Problem: Estimate I = ∫_0^1 [e^(-x)/(1+x^2)] dx
+ True value ≈ 0.596347361 (from numerical integration)
+
+```{r, }
+
+
+set.seed(123)  # For reproducibility
+m <- 10000     # Total number of samples
+k <- 5         # Number of strata for stratified sampling
+n_stratum <- m / k  # Samples per stratum (equal allocation)
+N_reps <- 50   # Number of independent simulation replicates
+
+# True value for comparison (via numerical integration)
+true_val <- integrate(function(x) exp(-x)/(1+x^2), 0, 1)$value
+
+# Storage for estimates
+est_strat <- numeric(N_reps)  # Stratified importance sampling (Ex 6.14)
+est_unstr <- numeric(N_reps)  # Regular importance sampling (Ex 6.11)
+
+# -----------------------------------------------------------------
+# SIMULATION LOOP OVER REPLICATES
+# -----------------------------------------------------------------
+for (rep in 1:N_reps) {
+  
+  # ============================================================
+  # STRATIFIED IMPORTANCE SAMPLING (Example 6.14)
+  # ============================================================
+  # Divide [0,1] into k equal strata
+  # Within each stratum, use proposal f_{3,j}(x) = e^(-x)/[e^(-a)-e^(-b)]
+  # where a and b are stratum boundaries
+  
+  stratum_ests <- numeric(k)  # Store estimates for each stratum
+  
+  for (j in 1:k) {
+    # Stratum boundaries: [a, b]
+    a <- (j-1)/k
+    b <- j/k
+    
+    # ---------------------------------------------------------
+    # GENERATE SAMPLES FROM f_{3,j} USING INVERSE CDF METHOD
+    # ---------------------------------------------------------
+    # The CDF of f_{3,j} is: F_j(x) = [e^(-a) - e^(-x)]/[e^(-a) - e^(-b)]
+    # To invert: x = -ln[ e^(-a) - u*(e^(-a) - e^(-b)) ]
+    
+    u <- runif(n_stratum)  # Uniform(0,1) random numbers
+    x <- -log(exp(-a) - u*(exp(-a) - exp(-b)))  # Inverse transform
+    
+    # ---------------------------------------------------------
+    # COMPUTE STRATUM ESTIMATOR
+    # ---------------------------------------------------------
+    # For stratum j: ∫_a^b h(x)dx ≈ (1/n_stratum) * Σ [ (e^(-a)-e^(-b))/(1+x_i^2) ]
+    # Derivation: 
+    #   h(x)/f_{3,j}(x) = w_j * (1-e^(-1))/(1+x^2) 
+    #   where w_j = (e^(-a)-e^(-b))/(1-e^(-1))
+    #   So h(x)/f_{3,j}(x) = (e^(-a)-e^(-b))/(1+x^2)
+    
+    stratum_ests[j] <- mean((exp(-a) - exp(-b)) / (1 + x^2))
+  }
+  
+  # Final stratified estimate = sum of stratum estimates
+  # Each stratum_ests[j] estimates ∫_a^b h(x)dx
+  est_strat[rep] <- sum(stratum_ests)
+  
+  # ============================================================
+  # REGULAR IMPORTANCE SAMPLING (Example 6.11)
+  # ============================================================
+  # Proposal: f_3(x) = e^(-x)/(1-e^(-1)), 0 < x < 1
+  # h(x)/f_3(x) = (1-e^(-1))/(1+x^2)
+  
+  # Generate from f_3 using inverse transform:
+  # F_3(x) = (1-e^(-x))/(1-e^(-1)) = u  =>  x = -ln(1 - u*(1-e^(-1)))
+  
+  u <- runif(m)  # Uniform random numbers
+  x <- -log(1 - u*(1 - exp(-1)))  # Inverse transform for f_3
+  
+  # Regular importance sampling estimator
+  est_unstr[rep] <- mean((1 - exp(-1)) / (1 + x^2))
+}
+
+# -----------------------------------------------------------------
+# RESULTS COMPARISON
+# -----------------------------------------------------------------
+cat("TRUE VALUE (numerical integration):", true_val, "\n\n")
+
+cat("STRATIFIED IMPORTANCE SAMPLING (Example 6.14)\n")
+cat("  Mean Estimate:", mean(est_strat), "\n")
+cat("  Bias:", mean(est_strat) - true_val, "\n")
+cat("  Standard Error:", sd(est_strat), "\n")
+cat("  95% CI: [", mean(est_strat) - 1.96*sd(est_strat), 
+    ", ", mean(est_strat) + 1.96*sd(est_strat), "]\n\n")
+
+cat("REGULAR IMPORTANCE SAMPLING (Example 6.11)\n")
+cat("  Mean Estimate:", mean(est_unstr), "\n")
+cat("  Bias:", mean(est_unstr) - true_val, "\n")
+cat("  Standard Error:", sd(est_unstr), "\n")
+cat("  95% CI: [", mean(est_unstr) - 1.96*sd(est_unstr), 
+    ", ", mean(est_unstr) + 1.96*sd(est_unstr), "]\n\n")
+
+cat("VARIANCE COMPARISON\n")
+cat("  Variance (stratified):", var(est_strat), "\n")
+cat("  Variance (regular):", var(est_unstr), "\n")
+cat("  Variance ratio (regular/stratified):", 
+    round(var(est_unstr)/var(est_strat), 2), "\n")
+cat("  Standard error ratio:", round(sd(est_unstr)/sd(est_strat), 2), "\n")
+cat("  Efficiency gain (variance reduction):", 
+    round(100*(1 - var(est_strat)/var(est_unstr)), 1), "%\n")
+```
+
+
+VISUALIZATION
+```{r}
+
+ par(mfrow=c(1,2))
+ hist(est_strat, main="Stratified IS (Ex 6.14)", 
+      xlab="Estimates", col="lightblue")
+ abline(v=true_val, col="red", lwd=2)
+ hist(est_unstr, main="Regular IS (Ex 6.11)", 
+      xlab="Estimates", col="lightgreen")
+ abline(v=true_val, col="red", lwd=2)
+
+```
+
+
+
+Conclusion
+
+The stratified importance sampling estimator (Example 6.14) has approximately 3.83 times smaller variance (or about 1.96 times smaller standard error) than the regular importance sampling estimator (Example 6.11) for the same total sample size m=10,000. Both are unbiased, but stratification reduces Monte Carlo error by better covering the domain.

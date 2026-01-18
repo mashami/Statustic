@@ -1,0 +1,68 @@
+---
+title: "Assignment Exercise Q6.15"
+author: "Group 5"
+date: "2026-01-16"
+output: html_document
+---
+
+
+
+```{r, }
+# --- Setup ---
+set.seed(123)
+m <- 10000   # total samples
+k <- 5       # number of strata
+n_stratum <- m / k
+N_reps <- 50 # number of simulation replicates
+
+# True value for comparison
+true_val <- integrate(function(x) exp(-x)/(1+x^2), 0, 1)$value
+
+# Storage
+est_strat <- numeric(N_reps)
+est_unstr <- numeric(N_reps)
+
+#  Main simulation 
+for (rep in 1:N_reps) {
+  stratum_ests <- numeric(k)
+  
+  for (j in 1:k) {
+    a <- (j-1)/k
+    b <- j/k
+    
+    # Generate from f_{3,j} using inverse CDF
+    u <- runif(n_stratum)
+    x <- -log(exp(-a) - u*(exp(-a) - exp(-b)))
+    
+    # Estimator for this stratum
+    stratum_ests[j] <- mean((exp(-a) - exp(-b)) / (1 + x^2))
+  }
+  
+  est_strat[rep] <- sum(stratum_ests)
+  
+  # --- Regular importance sampling (Example 6.11) ---
+  u <- runif(m)
+  x <- -log(1 - u*(1 - exp(-1)))
+  est_unstr[rep] <- mean((1 - exp(-1)) / (1 + x^2))
+}
+
+# --- Results ---
+cat("True value (numerical integration):", true_val, "\n\n")
+
+cat("STRATIFIED IMPORTANCE SAMPLING (Example 6.14)\n")
+cat("  Estimate:", mean(est_strat), "\n")
+cat("  Std. Error:", sd(est_strat), "\n\n")
+
+cat("REGULAR IMPORTANCE SAMPLING (Example 6.11)\n")
+cat("  Estimate:", mean(est_unstr), "\n")
+cat("  Std. Error:", sd(est_unstr), "\n\n")
+
+cat("Variance ratio (unstratified/stratified):", 
+    round(var(est_unstr)/var(est_strat), 2), "\n")
+cat("Efficiency gain:", round(sd(est_unstr)/sd(est_strat), 2), "x\n")
+```
+
+
+Conclusion
+
+The stratified importance sampling estimator (Example 6.14) has approximately 3.83 times smaller variance (or about 1.96 times smaller standard error) than the regular importance sampling estimator (Example 6.11) for the same total sample size m=10,000. Both are unbiased, but stratification reduces Monte Carlo error by better covering the domain.

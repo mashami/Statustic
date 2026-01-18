@@ -1,0 +1,253 @@
+---
+title: "Exercises"
+author: "Mashami Pacifique"
+date: "2026-01-18"
+output: html_document
+---
+
+Q6.1
+
+```{r,error=FALSE}
+set.seed(123)
+
+n <- 10000
+t <- runif(n, 0, pi/3)
+
+theta_hat <- (pi/3) * mean(sin(t))
+theta_hat
+
+```
+
+```{r,,error=FALSE}
+theta_exact <- 0.5
+theta_exact
+
+```
+
+
+Exercise 6.2
+∫0π/3​sintdt
+```{r}
+set.seed(123)
+
+n <- 10000
+
+t <- runif(n, 0, pi/3)
+y <- runif(n, 0, sqrt(3)/2)
+
+indicator <- (y <= sin(t))
+
+theta_hat_hm <- (pi/3) * (sqrt(3)/2) * mean(indicator)
+theta_hat_hm
+
+```
+```{r}
+theta_exact <- 0.5
+theta_exact
+
+```
+```{r}
+abs(theta_hat_hm - theta_exact)
+
+```
+
+Exercise 6.3
+
+```{r,error=FALSE}
+set.seed(123)
+
+n <- 10000
+x <- runif(n, 0, 0.5)
+
+theta_hat <- 0.5 * mean(exp(-x))
+theta_hat
+
+```
+
+Estimate the variance of 𝜃^
+
+```{r}
+B <- 5000
+theta_rep <- numeric(B)
+
+for (b in 1:B) {
+  x <- runif(n, 0, 0.5)
+  theta_rep[b] <- 0.5 * mean(exp(-x))
+}
+
+var_theta_hat <- var(theta_rep)
+var_theta_hat
+
+```
+
+Exercise 6.4
+
+Write the Monte Carlo function in R
+```{r}
+mc_beta_cdf <- function(x, n = 10000) {
+  sample <- rbeta(n, 3, 3)
+  mean(sample <= x)
+}
+
+```
+
+Estimate the CDF for x = 0.1, …, 0.9
+```{r}
+set.seed(123)
+
+x_vals <- seq(0.1, 0.9, by = 0.1)
+
+mc_estimates <- sapply(x_vals, mc_beta_cdf)
+mc_estimates
+
+```
+
+Compute the exact values using pbeta
+```{r}
+true_values <- pbeta(x_vals, 3, 3)
+true_values
+
+```
+
+
+Compare Monte Carlo vs exact values
+```{r}
+results <- data.frame(
+  x = x_vals,
+  MonteCarlo = mc_estimates,
+  Exact = true_values
+)
+
+results
+
+```
+
+```{r}
+plot(x_vals, mc_estimates, type = "b", pch = 19,
+     ylim = c(0,1),
+     ylab = "CDF", xlab = "x",
+     main = "Monte Carlo vs Exact Beta(3,3) CDF")
+
+lines(x_vals, true_values, col = "red", lwd = 2)
+legend("topleft",
+       legend = c("Monte Carlo", "Exact"),
+       col = c("black", "red"),
+       lty = c(1,1))
+
+```
+
+
+ Exercise 6.5
+ 
+Compare the efficiency of two Monte Carlo estimators
+
+Estimator 1: Sample mean Monte Carlo (Example 6.3)
+Estimator 2: Hit-or-miss Monte Carlo (Example 6.4)
+
+ We estimate the same integral:
+ theta = ∫[0, 0.5] e^{-x} dx
+
+
+ STEP 1: Exact value
+
+ ∫ e^{-x} dx = -e^{-x}
+ theta = [-e^{-x}]_0^{0.5}
+       = 1 - e^{-0.5}
+
+
+```{r}
+theta_true <- 1 - exp(-0.5)
+```
+
+ STEP 2: Sample Mean Monte Carlo Estimator
+
+ Let X ~ Uniform(0, 0.5)
+ Density f(x) = 1 / 0.5 = 2
+
+ E[e^{-X}] = ∫_0^{0.5} e^{-x} * 2 dx
+
+ Therefore:
+ ∫_0^{0.5} e^{-x} dx = 0.5 * E[e^{-X}]
+
+ Monte Carlo estimator:
+ theta_hat = 0.5 * (1/n) * Σ e^{-X_i}
+
+```{r}
+set.seed(123)
+
+
+n <- 1000        # sample size
+B <- 5000        # number of replications
+
+theta_hat_sm <- numeric(B)
+
+for (b in 1:B) {
+  x <- runif(n, 0, 0.5)
+  theta_hat_sm[b] <- 0.5 * mean(exp(-x))
+}
+
+# Estimated variance of sample mean estimator
+var_sm <- var(theta_hat_sm)
+
+```
+
+
+ STEP 3: Hit-or-Miss Monte Carlo Estimator
+
+# We use importance sampling logic
+
+ Let X ~ Exponential(1)
+ Density f(x) = e^{-x}, x >= 0
+
+ P(X <= 0.5) = ∫_0^{0.5} e^{-x} dx
+
+ Therefore:
+# theta = E[ I(X <= 0.5) ]
+
+# Monte Carlo estimator:
+# theta_star = (1/n) * Σ I(X_i <= 0.5)
+
+```{r}
+set.seed(123)
+
+theta_hat_hm <- numeric(B)
+
+for (b in 1:B) {
+  x <- rexp(n, rate = 1)
+  theta_hat_hm[b] <- mean(x <= 0.5)
+}
+
+# Estimated variance of hit-or-miss estimator
+var_hm <- var(theta_hat_hm)
+
+```
+
+############################
+# STEP 4: Compare variances
+#
+# Relative efficiency:
+# RE = Var(hit-or-miss) / Var(sample mean)
+#
+# If RE > 1, sample mean is more efficient
+############################
+```{r}
+ set.seed(123)
+
+var_sm
+var_hm
+
+relative_efficiency <- var_hm / var_sm
+relative_efficiency
+
+```
+
+STEP 5: Conclusion (written, not code)
+
+ - Both estimators are unbiased
+ - Sample mean estimator uses full function values
+ - Hit-or-miss uses only 0/1 information
+ - Therefore, hit-or-miss has larger variance
+ - Sample mean Monte Carlo is more efficient
+
+
+

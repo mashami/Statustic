@@ -1,0 +1,512 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Final Project Statistical Computing},
+  pdfauthor={Group 5},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Final Project Statistical Computing}
+\author{Group 5}
+\date{2026-01-16}
+
+\begin{document}
+\maketitle
+
+\subsection{GROUP MEMBERS}\label{group-members}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  MASHAMI Pacifique 101406
+\item
+  John Seemore
+\item
+  HITAYEZU James 101381
+\item
+  Paulin Nkusi 101397
+\item
+  IRADUKUNDA Suavis 101391
+\item
+  ⁠Mylene MANIRAKIZA 101403
+\end{enumerate}
+
+libraries.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(MASS)}
+\end{Highlighting}
+\end{Shaded}
+
+RE = Var(θ̂₂) / Var(θ̂₁) If RE \textgreater{} 1, then θ̂₁ is more
+efficient.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{marks }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+\FloatTok{6.89}\NormalTok{,}\FloatTok{10.35}\NormalTok{,}\FloatTok{14.5}\NormalTok{,}\FloatTok{15.35}\NormalTok{,}\FloatTok{13.4}\NormalTok{,}\FloatTok{12.35}\NormalTok{,}\FloatTok{13.6}\NormalTok{,}\FloatTok{11.3}\NormalTok{,}\FloatTok{4.6}\NormalTok{,}\FloatTok{15.85}\NormalTok{,}\FloatTok{10.15}\NormalTok{,}\FloatTok{8.15}\NormalTok{,}\FloatTok{8.25}\NormalTok{,}
+\FloatTok{17.05}\NormalTok{,}\FloatTok{15.2}\NormalTok{,}\FloatTok{16.2}\NormalTok{,}\FloatTok{15.05}\NormalTok{,}\FloatTok{16.25}\NormalTok{,}\FloatTok{18.5}\NormalTok{,}\FloatTok{16.8}\NormalTok{,}\FloatTok{15.25}\NormalTok{,}\FloatTok{12.75}\NormalTok{,}\FloatTok{12.45}\NormalTok{,}\FloatTok{10.2}\NormalTok{,}\FloatTok{13.3}\NormalTok{,}\FloatTok{8.7}\NormalTok{,}
+\FloatTok{13.05}\NormalTok{,}\FloatTok{10.9}\NormalTok{,}\DecValTok{13}\NormalTok{,}\FloatTok{13.85}\NormalTok{,}\FloatTok{11.55}\NormalTok{,}\FloatTok{14.5}\NormalTok{,}\FloatTok{12.85}\NormalTok{,}\FloatTok{17.15}\NormalTok{,}\FloatTok{13.3}\NormalTok{,}\FloatTok{15.25}\NormalTok{,}\FloatTok{17.55}\NormalTok{,}\FloatTok{11.25}\NormalTok{,}\FloatTok{12.85}\NormalTok{,}
+\FloatTok{14.5}\NormalTok{,}\FloatTok{10.7}\NormalTok{,}\FloatTok{11.9}\NormalTok{,}\DecValTok{14}\NormalTok{,}\FloatTok{14.6}\NormalTok{,}\FloatTok{12.4}\NormalTok{,}\FloatTok{15.35}\NormalTok{,}\FloatTok{12.3}\NormalTok{,}\FloatTok{11.7}\NormalTok{,}\FloatTok{11.7}\NormalTok{,}\DecValTok{10}\NormalTok{,}\FloatTok{11.8}\NormalTok{,}\FloatTok{15.6}\NormalTok{,}
+\FloatTok{8.6}\NormalTok{,}\DecValTok{10}\NormalTok{,}\FloatTok{12.5}\NormalTok{,}\FloatTok{9.9}\NormalTok{,}\FloatTok{10.3}\NormalTok{,}\FloatTok{13.3}\NormalTok{,}\DecValTok{14}\NormalTok{,}\FloatTok{16.5}\NormalTok{,}\DecValTok{14}\NormalTok{,}\FloatTok{14.7}\NormalTok{,}\FloatTok{18.2}\NormalTok{,}\FloatTok{15.1}\NormalTok{,}\FloatTok{14.4}\NormalTok{,}
+\FloatTok{8.1}\NormalTok{,}\FloatTok{12.4}\NormalTok{,}\FloatTok{10.9}\NormalTok{,}\FloatTok{13.1}\NormalTok{,}\FloatTok{14.5}\NormalTok{,}\FloatTok{15.4}\NormalTok{,}\DecValTok{10}\NormalTok{,}\FloatTok{13.2}\NormalTok{,}\FloatTok{13.4}\NormalTok{,}\FloatTok{14.6}\NormalTok{,}\FloatTok{17.5}\NormalTok{,}\FloatTok{13.4}\NormalTok{,}\FloatTok{15.8}\NormalTok{,}
+\FloatTok{13.2}\NormalTok{,}\FloatTok{13.3}\NormalTok{,}\FloatTok{13.8}\NormalTok{,}\FloatTok{11.2}\NormalTok{,}\FloatTok{15.3}\NormalTok{,}\FloatTok{16.1}\NormalTok{,}\FloatTok{9.3}\NormalTok{,}\FloatTok{16.5}\NormalTok{,}\FloatTok{11.5}\NormalTok{,}\DecValTok{13}\NormalTok{,}\FloatTok{14.7}\NormalTok{,}\FloatTok{9.3}\NormalTok{,}\FloatTok{8.6}\NormalTok{,}
+\FloatTok{12.4}\NormalTok{,}\FloatTok{12.8}\NormalTok{,}\FloatTok{10.8}\NormalTok{,}\FloatTok{5.5}\NormalTok{,}\FloatTok{13.5}\NormalTok{,}\FloatTok{12.4}\NormalTok{,}\FloatTok{11.8}\NormalTok{,}\FloatTok{12.2}\NormalTok{,}\FloatTok{8.5}\NormalTok{,}\FloatTok{9.4}\NormalTok{,}\FloatTok{11.9}\NormalTok{,}\FloatTok{8.6}\NormalTok{,}\FloatTok{13.2}\NormalTok{,}
+\FloatTok{12.4}\NormalTok{,}\FloatTok{11.5}\NormalTok{,}\FloatTok{10.1}\NormalTok{,}\FloatTok{14.8}\NormalTok{,}\FloatTok{12.7}\NormalTok{,}\FloatTok{6.1}\NormalTok{,}\FloatTok{8.6}\NormalTok{,}\FloatTok{9.3}\NormalTok{,}\FloatTok{9.9}\NormalTok{,}\FloatTok{8.4}\NormalTok{,}\FloatTok{11.3}\NormalTok{,}\FloatTok{13.1}\NormalTok{,}\FloatTok{13.5}\NormalTok{,}
+\FloatTok{4.1}\NormalTok{,}\FloatTok{7.5}\NormalTok{,}\FloatTok{13.9}\NormalTok{,}\FloatTok{15.1}\NormalTok{,}\FloatTok{13.2}\NormalTok{,}\FloatTok{14.5}\NormalTok{,}\FloatTok{17.6}\NormalTok{,}\FloatTok{14.7}\NormalTok{,}\FloatTok{12.5}\NormalTok{,}\FloatTok{15.4}\NormalTok{,}\FloatTok{15.5}\NormalTok{,}\FloatTok{9.2}\NormalTok{,}\FloatTok{10.5}\NormalTok{,}
+\FloatTok{13.45}\NormalTok{,}\FloatTok{18.15}\NormalTok{,}\FloatTok{10.9}\NormalTok{,}\FloatTok{12.65}\NormalTok{,}\FloatTok{13.2}\NormalTok{,}\FloatTok{17.6}\NormalTok{,}\FloatTok{13.9}\NormalTok{,}\FloatTok{12.4}\NormalTok{,}\FloatTok{14.6}\NormalTok{,}\FloatTok{12.4}\NormalTok{,}\FloatTok{17.15}\NormalTok{,}\FloatTok{16.4}\NormalTok{,}\FloatTok{13.75}\NormalTok{,}
+\FloatTok{14.4}\NormalTok{,}\FloatTok{17.35}\NormalTok{,}\FloatTok{14.3}\NormalTok{,}\FloatTok{14.65}\NormalTok{,}\FloatTok{16.1}\NormalTok{,}\FloatTok{11.25}\NormalTok{,}\FloatTok{10.35}\NormalTok{,}\FloatTok{13.95}\NormalTok{,}\FloatTok{12.55}\NormalTok{,}\FloatTok{7.6}\NormalTok{,}\FloatTok{14.95}\NormalTok{,}\FloatTok{9.6}\NormalTok{,}\FloatTok{18.35}\NormalTok{,}
+\FloatTok{12.2}\NormalTok{,}\FloatTok{12.35}\NormalTok{,}\FloatTok{16.7}\NormalTok{,}\FloatTok{15.3}\NormalTok{,}\DecValTok{9}\NormalTok{,}\FloatTok{14.05}\NormalTok{,}\FloatTok{14.65}\NormalTok{,}\FloatTok{11.15}\NormalTok{,}\FloatTok{17.45}\NormalTok{,}\FloatTok{4.75}\NormalTok{,}\FloatTok{13.6}\NormalTok{,}\FloatTok{14.4}\NormalTok{,}\FloatTok{15.2}\NormalTok{,}
+\FloatTok{8.75}\NormalTok{,}\FloatTok{13.4}\NormalTok{,}\FloatTok{13.6}\NormalTok{,}\FloatTok{14.35}\NormalTok{,}\FloatTok{12.65}\NormalTok{,}\FloatTok{14.9}\NormalTok{,}\FloatTok{15.1}\NormalTok{,}\FloatTok{15.45}\NormalTok{,}\FloatTok{16.55}\NormalTok{,}\FloatTok{9.75}\NormalTok{,}\FloatTok{16.9}\NormalTok{,}\FloatTok{14.35}\NormalTok{,}\FloatTok{12.66}\NormalTok{,}
+\FloatTok{11.44}\NormalTok{,}\FloatTok{11.47}\NormalTok{,}\FloatTok{12.1}\NormalTok{,}\FloatTok{11.34}\NormalTok{,}\FloatTok{10.88}\NormalTok{,}\FloatTok{8.34}\NormalTok{,}\FloatTok{13.24}\NormalTok{,}\FloatTok{15.59}\NormalTok{,}\FloatTok{14.09}\NormalTok{,}\FloatTok{12.4}\NormalTok{,}\FloatTok{15.84}\NormalTok{,}\FloatTok{12.39}\NormalTok{,}\FloatTok{17.64}\NormalTok{,}
+\FloatTok{12.78}\NormalTok{,}\FloatTok{12.78}\NormalTok{,}\FloatTok{15.41}\NormalTok{,}\FloatTok{11.21}\NormalTok{,}\FloatTok{12.56}\NormalTok{,}\FloatTok{10.85}\NormalTok{,}\FloatTok{16.04}\NormalTok{,}\FloatTok{11.1}\NormalTok{,}\FloatTok{13.25}\NormalTok{,}\FloatTok{15.9}\NormalTok{,}\FloatTok{14.5}\NormalTok{,}\FloatTok{12.42}\NormalTok{,}\DecValTok{11}\NormalTok{,}
+\FloatTok{10.08}\NormalTok{,}\FloatTok{12.8}\NormalTok{,}\FloatTok{8.18}\NormalTok{,}\FloatTok{15.75}\NormalTok{,}\FloatTok{13.26}\NormalTok{,}\FloatTok{12.61}\NormalTok{,}\FloatTok{13.98}\NormalTok{,}\FloatTok{6.77}\NormalTok{,}\FloatTok{13.85}\NormalTok{,}\FloatTok{12.42}\NormalTok{,}\FloatTok{15.36}\NormalTok{,}\FloatTok{13.24}\NormalTok{,}\FloatTok{13.88}\NormalTok{,}
+\FloatTok{17.7}\NormalTok{,}\FloatTok{15.02}\NormalTok{,}\FloatTok{17.22}\NormalTok{,}\FloatTok{16.98}\NormalTok{,}\FloatTok{16.12}\NormalTok{,}\FloatTok{17.66}\NormalTok{,}\FloatTok{17.64}\NormalTok{,}\FloatTok{13.32}\NormalTok{,}\FloatTok{17.14}\NormalTok{,}\FloatTok{11.6}\NormalTok{,}\FloatTok{18.1}\NormalTok{,}\FloatTok{14.13}\NormalTok{,}\FloatTok{14.98}\NormalTok{,}
+\FloatTok{16.44}\NormalTok{,}\FloatTok{18.73}\NormalTok{,}\FloatTok{14.82}\NormalTok{,}\FloatTok{16.02}\NormalTok{,}\FloatTok{14.66}\NormalTok{,}\FloatTok{14.48}\NormalTok{,}\FloatTok{12.56}\NormalTok{,}\FloatTok{10.21}\NormalTok{,}\FloatTok{18.72}\NormalTok{,}\FloatTok{19.42}\NormalTok{,}\FloatTok{16.22}\NormalTok{,}\FloatTok{17.07}\NormalTok{,}\FloatTok{15.82}\NormalTok{,}
+\FloatTok{15.27}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Exploratory analysis X∼N(μ,σ2)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(marks)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##    4.10   11.46   13.30   13.19   15.21   19.42
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{hist}\NormalTok{(marks, }\AttributeTok{breaks =} \DecValTok{20}\NormalTok{, }\AttributeTok{probability =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{FINAL_Project_Group5_files/figure-latex/unnamed-chunk-3-1.pdf}}
+
+Statistical reasoning:
+
+1.Data are continuous 2.Values cluster around a central mean 3.Histogram
+is approximately symmetric 4.No strong skewness 5.According to Rizzo,
+such data are often modeled by a Normal distribution
+
+Conclusion: X∼N (μ,σ2)
+
+Find the analytical form of the distribution Estimate parameters
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mu\_hat }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(marks)}
+\NormalTok{sigma\_hat }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(marks)}
+
+\NormalTok{mu\_hat}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 13.19351
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sigma\_hat}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 2.874698
+\end{verbatim}
+
+Analytical density f(x)=1/2πσ²\^{}1/2 exp(-(x−μ)2/2σ²)
+
+μ=xˉ,σ=s
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+
+\NormalTok{n }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(marks)}
+\NormalTok{simulated\_marks }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =}\NormalTok{ mu\_hat, }\AttributeTok{sd =}\NormalTok{ sigma\_hat)}
+\end{Highlighting}
+\end{Shaded}
+
+Generate a random sample of the same size
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+
+\NormalTok{n }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(marks)}
+\NormalTok{simulated\_marks }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =}\NormalTok{ mu\_hat, }\AttributeTok{sd =}\NormalTok{ sigma\_hat)}
+\end{Highlighting}
+\end{Shaded}
+
+Goodness-of-fit test We use Kolmogorov--Smirnov test
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ks.test}\NormalTok{(marks, }\StringTok{"pnorm"}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ mu\_hat, }\AttributeTok{sd =}\NormalTok{ sigma\_hat)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in ks.test.default(marks, "pnorm", mean = mu_hat, sd = sigma_hat): ties
+## should not be present for the one-sample Kolmogorov-Smirnov test
+\end{verbatim}
+
+\begin{verbatim}
+## 
+##  Asymptotic one-sample Kolmogorov-Smirnov test
+## 
+## data:  marks
+## D = 0.074115, p-value = 0.1311
+## alternative hypothesis: two-sided
+\end{verbatim}
+
+Interpretation
+
+H₀: Data follow Normal(μ, σ²)
+
+If p-value \textgreater{} 0.05 → do not reject H₀
+
+QUESTION 2
+
+Multivariate normal simulation from rock dataset
+
+μ=E(X)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(rock)}
+\FunctionTok{head}\NormalTok{(rock)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   area    peri     shape perm
+## 1 4990 2791.90 0.0903296  6.3
+## 2 7002 3892.60 0.1486220  6.3
+## 3 7558 3930.66 0.1833120  6.3
+## 4 7352 3869.32 0.1170630  6.3
+## 5 7943 3948.54 0.1224170 17.1
+## 6 7979 4010.15 0.1670450 17.1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mu\_hat }\OtherTok{\textless{}{-}} \FunctionTok{colMeans}\NormalTok{(rock)}
+\NormalTok{mu\_hat}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##         area         peri        shape         perm 
+## 7187.7291667 2682.2119375    0.2181104  415.4500000
+\end{verbatim}
+
+Σ=Cov(X)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Sigma\_hat }\OtherTok{\textless{}{-}} \FunctionTok{cov}\NormalTok{(rock)}
+\NormalTok{Sigma\_hat}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                area          peri         shape          perm
+## area  7203044.71232 3160367.49330 -40.820823047 -466063.55213
+## peri  3160367.49330 2049653.68934 -51.775231267 -463032.47715
+## shape     -40.82082     -51.77523   0.006971657      20.35164
+## perm  -466063.55213 -463032.47715  20.351635275  191684.79915
+\end{verbatim}
+
+We assume That X∼Np\hspace{0pt}(μ,Σ)
+
+where: p = number of variables μ=μ\^{} Σ=Σ\^{}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{500}
+
+\NormalTok{simulated\_rock }\OtherTok{\textless{}{-}} \FunctionTok{mvrnorm}\NormalTok{(}
+  \AttributeTok{n =}\NormalTok{ n,}
+  \AttributeTok{mu =}\NormalTok{ mu\_hat,}
+  \AttributeTok{Sigma =}\NormalTok{ Sigma\_hat}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Convert to data frame and inspect
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{simulated\_rock }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(simulated\_rock)}
+\FunctionTok{head}\NormalTok{(simulated\_rock)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        area     peri      shape      perm
+## 1  5466.762 2451.475 0.27400280  548.4538
+## 2  6212.720 3131.135 0.21653209  361.2353
+## 3 11683.874 3993.613 0.29055585  415.5583
+## 4  7625.663 2292.748 0.20653039  668.8515
+## 5  6957.022 4058.436 0.11019539  431.7745
+## 6 11748.464 4831.661 0.01993375 -197.3861
+\end{verbatim}
+
+The last six records
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{tail}\NormalTok{(simulated\_rock)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##         area      peri     shape       perm
+## 495 4941.005 1464.9040 0.3508383  929.22470
+## 496 3547.096  996.2156 0.2340852  632.42847
+## 497 8056.223 2134.7311 0.2293537  535.20038
+## 498 7196.507 3684.3123 0.1265645 -264.61935
+## 499 8008.600 3389.9506 0.1380182  -55.86876
+## 500 8569.472 3561.1500 0.2301812  251.24094
+\end{verbatim}
+
+QUESTION 3
+
+The Rayleigh distribution with parameter σ\textgreater0 has density:
+f(x)=x/σ². e\textsuperscript{−x}2/(2σ²),x≥0
+
+Find the cumulative distribution function Integrate the density:
+F(x)=∫0\textless-\textgreater x t/σ²e−t\^{}2/(2σ²) dt
+
+F(x)=1−e\^{}−x2/(2σ²)
+
+Apply inverse transform method: Let U∼Uniform(0,1)
+
+Set: U=1−e\^{}−x2/(2σ²)
+
+Solve for X:
+
+X= σ(-2ln(1−U)\^{}1/2
+
+Algorithm 1.Generate U∼U(0,1)
+
+2.Compute X= σ(-2ln(1−U)\^{}1/2
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{1000}
+\NormalTok{sigma }\OtherTok{\textless{}{-}} \DecValTok{2}
+
+\NormalTok{u }\OtherTok{\textless{}{-}} \FunctionTok{runif}\NormalTok{(n)}
+\NormalTok{x }\OtherTok{\textless{}{-}}\NormalTok{ sigma }\SpecialCharTok{*} \FunctionTok{sqrt}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{2} \SpecialCharTok{*} \FunctionTok{log}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ u))}
+
+\FunctionTok{hist}\NormalTok{(x, }\AttributeTok{probability =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{breaks =} \DecValTok{30}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Rayleigh Distribution"}\NormalTok{)}
+
+\FunctionTok{curve}\NormalTok{((x }\SpecialCharTok{/}\NormalTok{ sigma}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{exp}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{x}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/}\NormalTok{ (}\DecValTok{2} \SpecialCharTok{*}\NormalTok{ sigma}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)),}
+      \AttributeTok{from =} \DecValTok{0}\NormalTok{,}
+      \AttributeTok{to =} \FunctionTok{max}\NormalTok{(x),}
+      \AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{,}
+      \AttributeTok{col =} \StringTok{"red"}\NormalTok{,}
+      \AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{FINAL_Project_Group5_files/figure-latex/unnamed-chunk-13-1.pdf}}
+
+Accept--Reject Method
+
+Target density Consider a triangular distribution on {[}0,1{]}
+(Triangular Distribution)
+
+f(x)= \{2x,0≤x≤1 , 0,otherwise
+
+Proposal distribution: Choose:g(x)=1,0≤x≤1 which is U(0,1) We need M
+such that: f(x)≤Mg(x)
+
+Since max f(x)=2, choose M=2
+
+Accept--Reject rule 1.Generate X∼U(0,1) 2. Generate U∼U(0,1) 3. Accept X
+if: U\textless= f(x)/Mg(x)=2x/2= x
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{1000}
+\NormalTok{res }\OtherTok{\textless{}{-}} \FunctionTok{numeric}\NormalTok{(n)}
+\NormalTok{i }\OtherTok{\textless{}{-}} \DecValTok{1}
+
+\ControlFlowTok{while}\NormalTok{ (i }\SpecialCharTok{\textless{}=}\NormalTok{ n) \{}
+\NormalTok{  x }\OtherTok{\textless{}{-}} \FunctionTok{runif}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{  u }\OtherTok{\textless{}{-}} \FunctionTok{runif}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+  \ControlFlowTok{if}\NormalTok{ (u }\SpecialCharTok{\textless{}=}\NormalTok{ x) \{}
+\NormalTok{    res[i] }\OtherTok{\textless{}{-}}\NormalTok{ x}
+\NormalTok{    i }\OtherTok{\textless{}{-}}\NormalTok{ i }\SpecialCharTok{+} \DecValTok{1}
+\NormalTok{  \}}
+\NormalTok{\}}
+
+\FunctionTok{hist}\NormalTok{(res, }\AttributeTok{probability =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{breaks =} \DecValTok{30}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Triangular Distribution"}\NormalTok{)}
+
+\FunctionTok{curve}\NormalTok{(}\DecValTok{2} \SpecialCharTok{*}\NormalTok{ x,}
+      \AttributeTok{from =} \DecValTok{0}\NormalTok{,}
+      \AttributeTok{to =} \DecValTok{1}\NormalTok{,}
+      \AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{,}
+      \AttributeTok{col =} \StringTok{"red"}\NormalTok{,}
+      \AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{FINAL_Project_Group5_files/figure-latex/unnamed-chunk-14-1.pdf}}
+
+Sum and Mixture Method
+
+(Mixture of Two Normal Distributions)
+
+Define the mixture model let x=\{N(-2,1), with probability 0.4, N(2,1),
+with probability 0.6
+
+Algorithm 1. Generate B∼Bernoulli(0.4) 2. If B=1, generate from N(−2,1)
+3. Otherwise, generate from N(2,1)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{1000}
+\NormalTok{b }\OtherTok{\textless{}{-}} \FunctionTok{rbinom}\NormalTok{(n, }\DecValTok{1}\NormalTok{, }\FloatTok{0.4}\NormalTok{)}
+
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(b }\SpecialCharTok{==} \DecValTok{1}\NormalTok{,}
+            \FunctionTok{rnorm}\NormalTok{(n, }\SpecialCharTok{{-}}\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+            \FunctionTok{rnorm}\NormalTok{(n, }\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+
+\FunctionTok{hist}\NormalTok{(x, }\AttributeTok{probability =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{breaks =} \DecValTok{40}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Mixture of Normals"}\NormalTok{)}
+
+
+\FunctionTok{curve}\NormalTok{(}\FloatTok{0.4} \SpecialCharTok{*} \FunctionTok{dnorm}\NormalTok{(x, }\SpecialCharTok{{-}}\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{) }\SpecialCharTok{+} \FloatTok{0.6} \SpecialCharTok{*} \FunctionTok{dnorm}\NormalTok{(x, }\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+      \AttributeTok{from =} \FunctionTok{min}\NormalTok{(x),}
+      \AttributeTok{to =} \FunctionTok{max}\NormalTok{(x),}
+      \AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{,}
+      \AttributeTok{col =} \StringTok{"red"}\NormalTok{,}
+      \AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{FINAL_Project_Group5_files/figure-latex/unnamed-chunk-15-1.pdf}}
+
+\end{document}
